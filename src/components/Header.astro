@@ -1,30 +1,35 @@
 ---
-import Logo from '../components/Logo.astro';
-
 const navItems = [
-    { linkText: 'Home', href: '/' },
-    { linkText: 'Revalidation', href: '/revalidation' },
-    { linkText: 'Image CDN', href: '/image-cdn' },
-    { linkText: 'Edge Function', href: '/edge' },
-    { linkText: 'Blobs', href: '/blobs' }
+    { linkText: 'Leistungen', href: '#leistungen' },
+    { linkText: 'Kontakt', href: '#kontakt' },
 ];
 ---
 
-<nav class="flex flex-wrap items-center gap-4 pt-6 pb-16 sm:pt-12 sm:pb-24">
-    <a href="/">
-        <Logo />
-    </a>
+<header class="flex flex-col sm:flex-row justify-between items-center pt-8 pb-12 gap-6">
+    <div class="text-center sm:text-left">
+        <a href="/" class="no-underline hover:opacity-90">
+            <h1 class="text-3xl font-bold tracking-tight text-[#e63946] uppercase m-0 p-0">
+                Natnael Berhane
+            </h1>
+            <p class="text-sm font-medium tracking-wide mt-1 text-[#333] border border-[#e63946] inline-block px-3 py-1 rounded-full bg-white">
+                Schnelle Hilfe für deine IT
+            </p>
+        </a>
+    </div>
+
     {
         !!navItems?.length && (
-            <ul class="flex flex-wrap gap-x-4 gap-y-1">
-                {navItems.map((item) => (
-                    <li>
-                        <a href={item.href} class="inline-block px-1.5 py-1 sm:px-3 sm:py-2">
-                            {item.linkText}
-                        </a>
-                    </li>
-                ))}
-            </ul>
+            <nav>
+                <ul class="flex gap-4 sm:gap-6 list-none p-0 m-0 font-medium">
+                    {navItems.map((item) => (
+                        <li>
+                            <a href={item.href} class="text-[#333] hover:text-[#e63946] transition-colors no-underline">
+                                {item.linkText}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
         )
     }
-</nav>
+</header>
