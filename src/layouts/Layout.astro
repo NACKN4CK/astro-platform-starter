@@ -13,20 +13,28 @@ const { title } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="de">
     <head>
         <meta charset="UTF-8" />
         <title>{title}</title>
         <meta name="viewport" content="width=device-width" />
         <meta name="generator" content={Astro.generator} />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta property="og:title" content="IT-Service Natnael Berhane" />
+        <meta property="og:description" content="Router-Einrichtung & WLAN-Optimierung vom Profi." />
+        <meta property="og:image" content={new URL('/images/visitenkarte.png', Astro.site)} />
+        <meta property="og:url" content={Astro.url} />
+        <meta property="og:type" content="website" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+        <link rel="manifest" href="/site.webmanifest" />
         <link rel="preload" as="font" type="font/woff2" href={interWoff2} crossorigin />
     </head>
-    <body class="antialiased text-white bg-complementary">
-        <div class="flex flex-col min-h-screen px-6 bg-noise sm:px-12">
+    <body class="antialiased font-sans">
+        <div class="flex flex-col min-h-screen px-6 sm:px-12">
             <div class="flex flex-col w-full max-w-5xl mx-auto grow">
                 <Header />
-                <main class="grow"><slot /></main>
+                <main class="grow py-8"><slot /></main>
                 <Footer />
             </div>
         </div>
